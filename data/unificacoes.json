@@ -1,0 +1,16 @@
+[
+  {
+    "sku1": "EN132679",
+    "sku2": "EN677376",
+    "sku_resultante": "EN132679"
+  },
+  {
+    "skus": [
+      "GA786399",
+      "GA770923",
+      "GA983376"
+    ],
+    "sku_resultante": "GA786399",
+    "gtins": []
+  }
+]
