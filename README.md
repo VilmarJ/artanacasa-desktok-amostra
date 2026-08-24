@@ -47,32 +47,7 @@ Github/
 - `python-dotenv` — gerenciamento de variáveis de ambiente
 - `tkinter` — interface gráfica desktop (não incluída neste repositório visto que é apenas para demonstração de um desenvolvimento já concluído)
 - Gemini API (via endpoint compatível com OpenAI)
-
----
-
-## Configuração
-
-**1. Clone o repositório e instale as dependências:**
-
-```bash
-pip install -r requirements.txt
-```
-
-**2. Configure as variáveis de ambiente:**
-
-```bash
-cp .env.example .env
-# edite o .env com seus tokens do Tiny e a chave do Gemini
-```
-
-**3. Configure o arquivo de fornecedores:**
-
-```bash
-cp data/fornecedores.json data/fornecedores.json
-cp data/unificacoes.json data/unificacoes.json
-# arquivos já populados para demonstrações.
-```
-
+  
 ---
 
 ## Destaques de implementação
