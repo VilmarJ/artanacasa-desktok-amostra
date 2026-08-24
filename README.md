@@ -1,4 +1,4 @@
-# Tiny ERP Integration
+#  Artana Casa - Desktop - Versão Estável (Demonstração)
 
 Sistema de integração com o [Tiny ERP](https://tiny.com.br/) para automação de cadastro de produtos, controle de estoque e geração de títulos via IA.
 
@@ -21,18 +21,17 @@ Desenvolvido para gerenciar múltiplas lojas de forma centralizada, com leitura 
 ## Estrutura
 
 ```
-tiny-integration/
+Github/
 ├── ai/
-│   └── titulos_chatgpt.py     # Geração de títulos via Gemini API
+│   └── titulos_chatgpt.py     # Geração de títulos via Gemini API (free)
 ├── data/
-│   └── fornecedores.example.json  # Exemplo de estrutura do JSON de fornecedores
+│   └── fornecedores.json - Banco de dados de rápido acesso para gravação e leitura dos fornecedores já registrados no sistema.
+│   └── unificacoes.json  - Banco de dados de rápido acesso para gravação e leitura das unificações de produtos já realizadas no sistema.
 ├── tiny_client/
 │   ├── envio_tiny.py          # Cliente assíncrono para a API do Tiny
-│   └── mapeamento_geral.py    # Mapeamento de SKUs por fornecedor
+│   └── mapeamento_geral.py    # Mapeamento de SKUs por fornecedor (realizado apenas em implantação para carga inicial dos produtos já existentes)
 ├── utils/
-│   └── salvar_skus.py         # Coleta e armazena SKUs do Tiny
-├── .env.example
-├── .gitignore
+│   └── salvar_skus.py         # Coleta e armazena SKUs/Fornecedores do Tiny com base nas leituras dos XMLs
 ├── requirements.txt
 └── README.md
 ```
@@ -46,7 +45,7 @@ tiny-integration/
 - `asyncio` — concorrência com semáforo e controle de rate limit
 - `requests` — coleta paginada de SKUs
 - `python-dotenv` — gerenciamento de variáveis de ambiente
-- `tkinter` — interface gráfica desktop (não incluída neste repositório)
+- `tkinter` — interface gráfica desktop (não incluída neste repositório visto que é apenas para demonstração de um desenvolvimento já concluído)
 - Gemini API (via endpoint compatível com OpenAI)
 
 ---
@@ -69,22 +68,9 @@ cp .env.example .env
 **3. Configure o arquivo de fornecedores:**
 
 ```bash
-cp data/fornecedores.example.json data/fornecedores.json
-# edite com seus fornecedores reais
-```
-
----
-
-## Uso
-
-**Coletar SKUs do Tiny:**
-```bash
-python utils/salvar_skus.py
-```
-
-**Mapear EANs e códigos de fornecedor:**
-```bash
-python tiny_client/mapeamento_geral.py
+cp data/fornecedores.json data/fornecedores.json
+cp data/unificacoes.json data/unificacoes.json
+# arquivos já populados para demonstrações.
 ```
 
 ---
@@ -102,3 +88,11 @@ python tiny_client/mapeamento_geral.py
 
 Tokens e credenciais são carregados exclusivamente via variáveis de ambiente (`.env`).  
 O arquivo `.env` e os JSONs com dados reais estão no `.gitignore` e nunca são commitados.
+
+## Observações adicionais do desenvolvedor
+
+Esse sistema foi desenvolvido para resolver um problema real de um lojista. Os arquivos aqui upados, foram editados exclusivamente para fins de demonstração do projeto real. Muitas funcionalidades e botões foram removidos da tela principal.
+
+Segue imagem da tela principal do projeto real:
+<img width="1430" height="744" alt="image" src="https://github.com/user-attachments/assets/578442de-1069-4d63-9353-76c91509ade6" />
+
